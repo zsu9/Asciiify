@@ -1,65 +1,59 @@
-import Image from "next/image";
+import { AsciiConverter } from "@/components/ascii-converter";
+
+const faq = [
+  {
+    question: "这个 ASCII 转换器是怎么工作的？",
+    answer:
+      "应用会在浏览器中读取图片像素，计算亮度后映射为字符，生成多行 ASCII 文本。",
+  },
+  {
+    question: "我的图片会上传到服务器吗？",
+    answer:
+      "不会。所有转换都在本地浏览器完成，图片不会离开你的设备。",
+  },
+  {
+    question: "支持哪些图片格式？",
+    answer: "目前支持 JPG、PNG 和 WEBP。",
+  },
+];
 
 export default function Home() {
   return (
-    <div className="flex min-h-screen items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex min-h-screen w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the page.tsx file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
+    <main>
+      <section className="hero">
+        <p className="eyebrow">免费在线工具</p>
+        <h1>即时将图片转换为 ASCII 字符画</h1>
+        <p>
+          上传图片后即可实时生成 ASCII 文本，支持调节宽度和字符集，并可一键复制或下载。
+        </p>
+      </section>
+
+      <AsciiConverter />
+
+      <section className="content-grid">
+        <article>
+          <h2>为什么使用这个 ASCII 生成器？</h2>
+          <p>
+            转换速度快、结果清晰，且全程浏览器本地处理。你可以自由控制输出宽度、字符集和明暗反转，快速得到可用文本结果。
           </p>
-        </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={16}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
-        </div>
-      </main>
-    </div>
+        </article>
+        <article>
+          <h2>适用场景</h2>
+          <p>
+            可用于终端横幅、复古风视觉、文本艺术原型、头像字符化等创作和开发场景。
+          </p>
+        </article>
+      </section>
+
+      <section className="faq">
+        <h2>常见问题</h2>
+        {faq.map((item) => (
+          <details key={item.question}>
+            <summary>{item.question}</summary>
+            <p>{item.answer}</p>
+          </details>
+        ))}
+      </section>
+    </main>
   );
 }
